@@ -1,0 +1,9 @@
+{
+  "appId": "id.garudapancasila.petualangan",
+  "appName": "Petualangan Garuda Pancasila",
+  "webDir": "www",
+  "backgroundColor": "#eaf9ff",
+  "android": {
+    "allowMixedContent": false
+  }
+}

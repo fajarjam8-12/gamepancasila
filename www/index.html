@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1769aa">
+<meta name="description" content="Game edukasi Pancasila untuk siswa SD kelas 1–3">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>Petualangan Garuda Pancasila</title>
+<style>
+:root{--blue:#1769aa;--navy:#123c70;--yellow:#ffd34e;--red:#f36b65;--green:#42b883;--ink:#19324d;
+--top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
+--bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#a8e3ff,#eaf9ff 45%,#fff3d5) fixed;color:var(--ink);min-height:100vh;-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:4px solid #ff9d00;outline-offset:3px}
+button:disabled{cursor:default}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + var(--top)) max(14px,calc((100vw - 980px)/2)) 10px;background:#ffffffe6;backdrop-filter:blur(8px);position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #22557718}
+.brand{font-weight:900;color:var(--navy);font-size:clamp(15px,3.6vw,22px);background:none;padding:0;text-align:left}
+.stats{display:flex;gap:6px;align-items:center}
+.pill{background:#fff0bd;border-radius:30px;padding:7px 11px;font-weight:800;font-size:14px;white-space:nowrap}
+.icon-btn{background:#e7f3fa;border-radius:50%;width:38px;height:38px;font-size:18px;line-height:1;padding:0}
+main{max-width:980px;margin:auto;padding:18px 16px 24px}
+.hero{background:linear-gradient(135deg,#1769aa,#3b9cce);color:#fff;border-radius:28px;padding:26px 22px;display:grid;grid-template-columns:1.3fr .7fr;gap:12px;align-items:center;box-shadow:0 10px 0 #14568b;margin:8px 0 22px;overflow:hidden}
+.hero h1{font-size:clamp(26px,5vw,44px);line-height:1.1;margin:0 0 10px}
+.hero p{font-size:17px;margin:0 0 18px;line-height:1.4}
+.mascot{font-size:clamp(90px,17vw,150px);text-align:center;filter:drop-shadow(0 12px 4px #08345a66);transform:rotate(-5deg);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(3deg) translateY(-8px)}}
+.btn{padding:14px 20px;border-radius:16px;background:var(--yellow);color:#583b00;font-weight:900;box-shadow:0 5px 0 #d69c20;transition:.12s;min-height:48px;margin:4px 6px 4px 0}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d69c20}
+.btn.blue{background:#277fbd;color:#fff;box-shadow:0 5px 0 #14568b}
+.btn.green{background:#55c78e;color:#063e28;box-shadow:0 5px 0 #299363}
+.btn.light{background:#fff;color:var(--navy);box-shadow:0 5px 0 #d4e7f2}
+.btn.danger{background:#ffd9d6;color:#8a1f18;box-shadow:0 5px 0 #e9aaa5}
+.section-title{font-size:22px;margin:18px 0 12px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:#fff;border-radius:22px;padding:16px 12px;text-align:center;box-shadow:0 6px 0 #d4e4eb;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-weight:850;width:100%}
+.tile .emoji{font-size:40px}.tile small{font-weight:600;color:#5b7488;line-height:1.3}
+button.tile:active{transform:translateY(3px);box-shadow:0 3px 0 #d4e4eb}
+.tile.done{background:#f1fcf6}
+.stars{letter-spacing:2px;font-size:16px}
+.panel{background:#fff;border-radius:24px;padding:20px;box-shadow:0 7px 0 #d4e4eb;margin:14px 0}
+.panel h2{margin:0 0 10px;color:var(--navy);font-size:21px}
+.sub{color:#51697c;line-height:1.55;margin:6px 0}
+.tip{background:#fff8dc;border:3px dashed #f3c94a;border-radius:18px;padding:14px;margin:12px 0;line-height:1.55}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.choice{padding:15px;border:3px solid #dceaf1;border-radius:16px;background:#f8fcff;font-weight:750;color:var(--ink);text-align:left;min-height:56px;line-height:1.35}
+.choice:not(:disabled):active{border-color:#69b8e8}
+.choice.correct{background:#e3faed;border-color:#42b883}
+.choice.wrong{background:#fff0ef;border-color:#f36b65;animation:shake .3s}
+.choice.sel{background:#e5f3ff;border-color:#277fbd}
+.choice.matched{background:#e3faed;border-color:#42b883;opacity:.75}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.progress{height:12px;border-radius:20px;background:#e3edf3;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#42b883,#b5df55);width:0;transition:width .4s}
+.levelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.back{background:#e7f3fa;color:#1769aa;border-radius:12px;padding:10px 14px;font-weight:800;min-height:44px}
+.feedback{padding:13px;border-radius:14px;margin:12px 0;font-weight:700;line-height:1.5}
+.good{background:#e2f8eb;color:#17653d}.bad{background:#fff0e8;color:#914c1e}
+.big{font-size:72px;text-align:center;padding:4px;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.center{text-align:center}
+.match{display:grid;grid-template-columns:90px 1fr;gap:10px;margin:16px 0;align-items:stretch}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.match .sym{font-size:34px;text-align:center;padding:8px;min-height:64px}
+.match .txt{font-size:15px}
+.silacard{display:flex;gap:12px;align-items:center;background:#f6fbff;border-radius:16px;padding:12px;margin:8px 0}
+.silacard .emoji{font-size:38px}
+.footer{text-align:center;color:#5b7488;font-size:13px;margin:10px 16px calc(24px + var(--bottom))}
+.fact{display:flex;gap:12px;align-items:center}
+.fact .emoji{font-size:36px}
+@media(max-width:650px){.hero{grid-template-columns:1fr;text-align:center}.mascot{grid-row:1}.grid{grid-template-columns:repeat(2,1fr)}.choices{grid-template-columns:1fr}.hero .btn{width:100%}.match{grid-template-columns:76px 1fr}}
+@media(max-width:360px){.grid{gap:9px}.tile{padding:12px 8px}.pill{font-size:12px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="brand" data-go="" aria-label="Ke beranda">🛡️ Petualangan Garuda</button>
+  <div class="stats">
+    <div class="pill" aria-label="Bintang">⭐ <span id="stars">0</span></div>
+    <div class="pill" aria-label="Poin">🏅 <span id="points">0</span></div>
+    <button class="icon-btn" id="soundBtn" data-act="sound" aria-label="Suara"></button>
+  </div>
+</header>
+<main id="app"></main>
+<div class="footer">Belajar Pancasila • Bermain dengan gembira • Berbuat baik setiap hari</div>
+
+<script>
+"use strict";
+/* ============ DATA ============ */
+const SILA=[
+ {n:1,icon:"⭐",sym:"Bintang",name:"Ketuhanan Yang Maha Esa",meaning:"Bintang melambangkan cahaya ketuhanan dan kepercayaan kepada Tuhan Yang Maha Esa.",act:"Berdoa sebelum belajar dan menghormati teman yang beribadah."},
+ {n:2,icon:"⛓️",sym:"Rantai",name:"Kemanusiaan yang Adil dan Beradab",meaning:"Rantai melambangkan manusia yang saling membutuhkan dan saling menghargai.",act:"Menolong teman yang kesulitan dan tidak mengejek."},
+ {n:3,icon:"🌳",sym:"Pohon beringin",name:"Persatuan Indonesia",meaning:"Pohon beringin melambangkan tempat berteduh dan persatuan seluruh rakyat Indonesia.",act:"Bermain dan bekerja sama dengan teman dari daerah mana pun."},
+ {n:4,icon:"🐂",sym:"Kepala banteng",name:"Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",short:"Kerakyatan dalam Permusyawaratan/Perwakilan",meaning:"Kepala banteng melambangkan musyawarah dan kebersamaan.",act:"Berdiskusi dan menerima keputusan bersama saat kerja kelompok."},
+ {n:5,icon:"🌾",sym:"Padi dan kapas",name:"Keadilan Sosial bagi Seluruh Rakyat Indonesia",short:"Keadilan Sosial bagi Seluruh Rakyat Indonesia",meaning:"Padi dan kapas melambangkan kebutuhan pangan, sandang, dan kesejahteraan.",act:"Berbagi dengan adil dan tidak pilih kasih."}
+];
+
+/* Pada setiap soal, jawaban PERTAMA adalah yang benar (urutan diacak saat dimainkan). */
+const LEVELS=[
+ {t:"Bunyi dan simbol lima sila",emoji:"🛡️",name:"TEBAK SIMBOL",
+  tip:"Kenali lima simbol: ⭐ Bintang (sila 1), ⛓️ Rantai (sila 2), 🌳 Beringin (sila 3), 🐂 Banteng (sila 4), 🌾 Padi dan kapas (sila 5).",
+  q:[
+   {q:"Apa lambang sila pertama Pancasila?",a:["⭐ Bintang","⛓️ Rantai","🌳 Pohon beringin","🐂 Kepala banteng"],why:"Bintang melambangkan sila Ketuhanan Yang Maha Esa."},
+   {q:"Padi dan kapas 🌾 adalah lambang sila ke ...",a:["Lima","Satu","Tiga","Empat"],why:"Padi dan kapas melambangkan sila kelima, Keadilan Sosial."},
+   {q:"Pohon beringin 🌳 adalah lambang sila ke ...",a:["Tiga","Dua","Empat","Lima"],why:"Pohon beringin melambangkan Persatuan Indonesia, sila ketiga."}]},
+ {t:"Hubungan simbol dan bunyi sila",emoji:"🔎",name:"COCOKKAN",type:"match",
+  tip:"Setiap simbol punya bunyi sila sendiri. Ketuk satu simbol, lalu ketuk bunyi sila yang cocok."},
+ {t:"Sikap sesuai Pancasila",emoji:"🤝",name:"SIKAP BAIK",
+  tip:"Mengamalkan Pancasila itu mudah: jujur, menolong, rukun, mau bermusyawarah, dan berlaku adil.",
+  q:[
+   {q:"Kamu melihat teman jatuh saat bermain. Apa yang sebaiknya kamu lakukan?",a:["Membantu temanmu berdiri","Menertawakannya","Pura-pura tidak tahu","Menyalahkan temanmu"],why:"Menolong teman menunjukkan sikap kemanusiaan (sila 2)."},
+   {q:"Saat temanmu yang berbeda agama sedang beribadah, kita sebaiknya ...",a:["Menghormatinya","Mengganggunya","Menertawakannya","Melarangnya"],why:"Menghormati ibadah orang lain sesuai sila pertama."},
+   {q:"Kamu menemukan pensil milik temanmu di lantai. Sikap yang jujur adalah ...",a:["Mengembalikannya kepada pemiliknya","Menyimpannya untuk diri sendiri","Membuangnya","Menyembunyikannya"],why:"Mengembalikan barang yang bukan milik kita adalah sikap jujur."}]},
+ {t:"Sejarah dan tokoh perumus",emoji:"📜",name:"SEJARAH",
+  tip:"Pada 1 Juni 1945, dalam sidang BPUPKI, Ir. Soekarno menyampaikan pidato tentang dasar negara. Tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila.",
+  q:[
+   {q:"Tokoh yang berpidato tentang dasar negara pada 1 Juni 1945 adalah ...",a:["Ir. Soekarno","R.A. Kartini","Ki Hajar Dewantara","Pangeran Diponegoro"],why:"Ir. Soekarno berpidato pada sidang BPUPKI tanggal 1 Juni 1945."},
+   {q:"Hari Lahir Pancasila diperingati setiap tanggal ...",a:["1 Juni","17 Agustus","28 Oktober","10 November"],why:"Tanggal 1 Juni adalah Hari Lahir Pancasila."},
+   {q:"Sidang BPUPKI pada tahun 1945 membahas ...",a:["Dasar negara Indonesia","Pembuatan lagu daerah","Lomba antarkampung","Jadwal pelajaran"],why:"BPUPKI membahas persiapan kemerdekaan, termasuk dasar negara."}]},
+ {t:"Menghargai jasa para tokoh",emoji:"🌟",name:"PAHLAWAN",
+  tip:"Tokoh perumus Pancasila antara lain Ir. Soekarno, Mohammad Hatta, Mohammad Yamin, dan Soepomo. Kita menghargai mereka dengan belajar dan menjaga persatuan.",
+  q:[
+   {q:"Bagaimana cara menghargai jasa para tokoh pendiri bangsa?",a:["Belajar sejarah dan menjaga persatuan","Melupakan sejarah","Bertengkar dengan teman","Merusak fasilitas umum"],why:"Kita menghargai perjuangan mereka dengan belajar dan mengamalkan Pancasila."},
+   {q:"Mohammad Hatta adalah ...",a:["Wakil Presiden pertama Indonesia","Penyanyi terkenal","Pemain bola","Pelukis cat air"],why:"Mohammad Hatta adalah salah satu pendiri bangsa dan Wakil Presiden pertama Indonesia."},
+   {q:"Saat upacara bendera, sikap yang baik adalah ...",a:["Tertib dan khidmat","Mengobrol dengan teman","Berlari-lari","Bermain di barisan"],why:"Upacara adalah cara kita menghormati jasa para pahlawan."}]},
+ {t:"Pancasila dasar negara",emoji:"🇮🇩",name:"DASAR NEGARA",
+  tip:"“Panca” artinya lima dan “sila” artinya dasar. Jadi Pancasila adalah lima dasar yang menjadi pedoman bangsa Indonesia. Lambang negara kita adalah Garuda Pancasila.",
+  q:[
+   {q:"Pancasila bagi bangsa Indonesia adalah ...",a:["Dasar negara","Nama ibu kota","Nama provinsi","Nama permainan"],why:"Pancasila adalah dasar negara Indonesia."},
+   {q:"Berapa jumlah sila dalam Pancasila?",a:["Lima","Tiga","Tujuh","Sembilan"],why:"“Panca” berarti lima, jadi ada lima sila."},
+   {q:"Lambang negara Indonesia adalah ...",a:["Garuda Pancasila","Harimau","Komodo","Cendrawasih"],why:"Burung Garuda dengan perisai lima sila adalah lambang negara kita."}]},
+ {t:"Persatuan dan keadilan sosial",emoji:"🌈",name:"PERSATUAN",
+  tip:"Semboyan bangsa kita Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu. Keadilan berarti memperlakukan semua orang dengan pantas dan tidak pilih kasih.",
+  q:[
+   {q:"Teman-teman di kelas berasal dari daerah berbeda. Sikap terbaik adalah ...",a:["Saling menghormati dan bekerja sama","Memilih teman yang sama saja","Mengejek bahasa daerah teman","Tidak mau bermain bersama"],why:"Persatuan berarti hidup rukun walaupun berbeda."},
+   {q:"Bhinneka Tunggal Ika artinya ...",a:["Berbeda-beda tetapi tetap satu","Bersatu kita teguh","Maju terus pantang mundur","Rajin pangkal pandai"],why:"Bhinneka Tunggal Ika adalah semboyan persatuan bangsa Indonesia."},
+   {q:"Berbagi tugas piket kelas secara adil menunjukkan sikap ...",a:["Adil dan bertanggung jawab","Tidak peduli","Curang","Egois"],why:"Membagi tugas secara adil mencerminkan nilai keadilan sosial."}]},
+ {t:"Kosakata Pancasila",emoji:"🔤",name:"KOSAKATA",
+  tip:"Sila: dasar atau prinsip. Persatuan: keadaan bersatu. Musyawarah: membicarakan masalah bersama. Adil: tidak berat sebelah.",
+  q:[
+   {q:"Kegiatan membicarakan masalah bersama untuk mencapai keputusan disebut ...",a:["Musyawarah","Berlomba","Bertengkar","Berdiam diri"],why:"Musyawarah dilakukan untuk mencari keputusan bersama."},
+   {q:"Kata “sila” berarti ...",a:["Dasar atau prinsip","Makanan","Kendaraan","Permainan"],why:"Sila berarti dasar atau prinsip."},
+   {q:"Orang yang adil selalu ...",a:["Tidak berat sebelah","Pilih kasih","Mau menang sendiri","Suka menyontek"],why:"Adil artinya tidak berat sebelah dan tidak pilih kasih."}]},
+ {t:"Lagu Garuda Pancasila",emoji:"🎵",name:"LAGU NASIONAL",
+  tip:"Lagu Garuda Pancasila diciptakan oleh Sudharnoto. Lagu ini mengajak kita mencintai tanah air dan mengamalkan Pancasila. Nyanyikan bersama guru atau keluarga dari sumber yang resmi.",
+  q:[
+   {q:"Siapakah pencipta lagu Garuda Pancasila?",a:["Sudharnoto","W.R. Supratman","Ismail Marzuki","Ibu Sud"],why:"Lagu Garuda Pancasila diciptakan oleh Sudharnoto."},
+   {q:"Pesan utama lagu Garuda Pancasila mengajak kita untuk ...",a:["Mencintai tanah air","Bermalas-malasan","Bertengkar","Membuang sampah"],why:"Lagu ini menumbuhkan semangat cinta tanah air."},
+   {q:"Saat lagu nasional dinyanyikan dalam upacara, kita ...",a:["Berdiri tegak dan khidmat","Berbicara keras","Bermain gawai","Duduk sambil bercanda"],why:"Sikap khidmat adalah cara menghormati lagu kebangsaan."}]}
+];
+
+const QUIZ_POOL=[
+ ...LEVELS.flatMap(l=>l.q||[]),
+ {q:"Bunyi sila kedua adalah ...",a:["Kemanusiaan yang Adil dan Beradab","Persatuan Indonesia","Ketuhanan Yang Maha Esa","Keadilan Sosial bagi Seluruh Rakyat Indonesia"],why:"Sila kedua mengajarkan kita menghargai sesama manusia."},
+ {q:"Jika berbeda pendapat saat kerja kelompok, kita sebaiknya ...",a:["Bermusyawarah","Bertengkar","Memaksakan kehendak","Meninggalkan kelompok"],why:"Musyawarah sesuai dengan sila keempat."},
+ {q:"Lambang sila keempat adalah ...",a:["Kepala banteng","Bintang","Rantai","Padi dan kapas"],why:"Kepala banteng melambangkan musyawarah dan kebersamaan."},
+ {q:"Bunyi sila ketiga adalah ...",a:["Persatuan Indonesia","Ketuhanan Yang Maha Esa","Kemanusiaan yang Adil dan Beradab","Keadilan Sosial bagi Seluruh Rakyat Indonesia"],why:"Sila ketiga adalah Persatuan Indonesia."}
+];
+
+const FACTS=[
+ ["🦅","Burung Garuda di lambang negara punya 17 bulu sayap, 8 bulu ekor, 19 bulu pangkal ekor, dan 45 bulu leher. Angkanya mengingatkan kita pada 17-8-1945!"],
+ ["🌳","Pohon beringin besar dan rindang, tempat banyak orang berteduh. Seperti itulah persatuan Indonesia."],
+ ["🤝","Bhinneka Tunggal Ika artinya berbeda-beda tetapi tetap satu."],
+ ["📜","Setiap tanggal 1 Juni, kita memperingati Hari Lahir Pancasila."],
+ ["⭐","Sila pertama dilambangkan bintang yang bersinar di tengah perisai."],
+ ["🌾","Padi dan kapas mengingatkan kita bahwa semua orang berhak punya makanan dan pakaian."]
+];
+
+/* ============ STATE ============ */
+const KEY="garudaGame";
+function load(){
+  let s={};
+  try{s=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){s={}}
+  s.best=s.best&&typeof s.best==="object"?s.best:{};
+  if(Array.isArray(s.done)){s.done.forEach(i=>{if(!s.best[i])s.best[i]=1});delete s.done}  // migrasi versi lama
+  s.quizBest=+s.quizBest||0;
+  s.sound=s.sound!==false;
+  delete s.points;delete s.stars;
+  return s;
+}
+let state=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const levelStars=()=>Object.values(state.best).reduce((a,b)=>a+b,0);
+const quizStars=()=>state.quizBest>=9?3:state.quizBest>=7?2:state.quizBest>=5?1:0;
+const totalStars=()=>levelStars()+quizStars();
+const totalPoints=()=>levelStars()*10+state.quizBest*2;
+const doneCount=()=>Object.keys(state.best).length;
+function updateStats(){
+  document.getElementById("stars").textContent=totalStars();
+  document.getElementById("points").textContent=totalPoints();
+  document.getElementById("soundBtn").textContent=state.sound?"🔊":"🔇";
+}
+
+/* ============ UTIL ============ */
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const cleanSpeech=t=>t.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"");
+
+let actx=null;
+function tone(freqs,dur=.12){
+  if(!state.sound)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    freqs.forEach((f,i)=>{
+      const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*dur;
+      o.type="triangle";o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.02);
+    });
+  }catch(e){}
+}
+const sfx={ok:()=>tone([660,880]),no:()=>tone([300,220],.15),win:()=>tone([523,659,784,1046],.13)};
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(cleanSpeech(text));u.lang="id-ID";u.rate=.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============ SCREENS ============ */
+function home(){
+  const f=FACTS[Math.floor(Math.random()*FACTS.length)];
+  app.innerHTML=`
+  <section class="hero"><div><h1>Halo, Penjelajah Pancasila! 🇮🇩</h1>
+    <p>Ayo belajar, bermain, dan kumpulkan bintang bersama Garuda!</p>
+    <button class="btn" data-go="levels">🚀 Mulai Petualangan</button></div>
+    <div class="mascot" role="img" aria-label="Maskot Garuda">🦅</div></section>
+  <h2 class="section-title">Pilih kegiatanmu</h2>
+  <div class="grid">
+    <button class="tile" data-go="lessons"><span class="emoji">📚</span>Belajar Materi<small>Kenali Pancasila</small></button>
+    <button class="tile" data-go="levels"><span class="emoji">🎮</span>Mulai Bermain<small>Selesaikan 9 level</small></button>
+    <button class="tile" data-go="quiz"><span class="emoji">🏆</span>Kuis Seru<small>10 soal acak${state.quizBest?` • terbaik ${state.quizBest}/10`:""}</small></button>
+    <button class="tile" data-go="result"><span class="emoji">⭐</span>Hasil Belajar<small>Lihat bintangmu</small></button>
+  </div>
+  <section class="panel"><h2>🎯 Misi hari ini</h2>
+    <p class="sub">Belajar satu hal baik tentang Pancasila dan praktikkan di rumah atau sekolah.</p>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${doneCount()}"><span style="width:${doneCount()/9*100}%"></span></div>
+    <p class="sub">${doneCount()} dari 9 level selesai</p></section>
+  <section class="panel"><h2>💡 Tahukah kamu?</h2><div class="fact"><span class="emoji">${f[0]}</span><p class="sub">${esc(f[1])}</p></div></section>`;
+}
+
+function levels(){
+  app.innerHTML=`
+  <div class="levelhead"><button class="back" data-go="">← Beranda</button></div>
+  <h2 class="section-title">Peta Petualangan</h2>
+  <p class="sub">Pilih level dan selesaikan tantangannya. Jawab dengan teliti untuk mendapat 3 bintang!</p>
+  <div class="grid">${LEVELS.map((l,i)=>{const b=state.best[i]||0;return `
+    <button class="tile ${b?"done":""}" data-go="level/${i}"><span class="emoji">${l.emoji}</span>Level ${i+1}<small>${esc(l.t)}</small>
+    <span class="stars" aria-label="${b} dari 3 bintang">${starStr(b)}</span></button>`}).join("")}</div>`;
+}
+
+function lessons(){
+  app.innerHTML=`<button class="back" data-go="">← Beranda</button><h2 class="section-title">📚 Belajar Materi</h2>
+  <section class="panel"><h2>Lima Sila Pancasila</h2><p class="sub">Ketuk 🔈 untuk mendengarkan bacaan.</p>
+   ${SILA.map(s=>`<div class="silacard"><span class="emoji">${s.icon}</span><div><b>Sila ${s.n}: ${esc(s.name)}</b>
+   <div class="sub">${esc(s.meaning)}</div><div class="sub"><b>Contoh sikap:</b> ${esc(s.act)}</div></div>
+   <button class="icon-btn" data-act="say" data-arg="Sila ke ${s.n}. ${esc(s.name)}" aria-label="Bacakan sila ${s.n}">🔈</button></div>`).join("")}</section>
+  <section class="panel"><h2>Sejarah dan Tokoh Perumus</h2><p class="sub">Tokoh yang perlu dikenal: Ir. Soekarno, Mohammad Hatta, Mohammad Yamin, dan Soepomo. BPUPKI membahas dasar negara pada tahun 1945. Pidato Soekarno pada 1 Juni 1945 menjadi salah satu momen penting lahirnya Pancasila, sehingga 1 Juni diperingati sebagai Hari Lahir Pancasila.</p></section>
+  <section class="panel"><h2>Menghargai Jasa Para Tokoh</h2><p class="sub">Belajar sejarah dengan sungguh-sungguh, menjaga persatuan, menghormati perbedaan, dan mengamalkan nilai Pancasila.</p></section>
+  <section class="panel"><h2>Pancasila Dasar Negara</h2><p class="sub">Pancasila menjadi dasar dalam penyelenggaraan negara dan pedoman hidup bersama sebagai bangsa Indonesia. Lambang negara kita adalah Garuda Pancasila dengan semboyan <b>Bhinneka Tunggal Ika</b>: berbeda-beda tetapi tetap satu.</p></section>
+  <section class="panel"><h2>Persatuan dan Keadilan Sosial</h2><p class="sub"><b>Persatuan</b> berarti hidup rukun walaupun berbeda. <b>Keadilan</b> berarti memperlakukan orang dengan pantas dan tidak pilih kasih.</p></section>
+  <section class="panel"><h2>Kosakata</h2><p class="sub"><b>Sila:</b> dasar atau prinsip. <b>Persatuan:</b> keadaan bersatu. <b>Musyawarah:</b> membicarakan masalah bersama. <b>Adil:</b> tidak berat sebelah.</p></section>
+  <section class="panel"><h2>Lagu Garuda Pancasila</h2><p class="sub">Lagu ini diciptakan oleh Sudharnoto dan mengajak kita mencintai tanah air serta mengamalkan Pancasila. Nyanyikan bersama guru atau keluarga menggunakan sumber lagu yang resmi.</p></section>`;
+}
+
+/* ---- Mesin soal pilihan ganda (dipakai level & kuis) ---- */
+let run=null;
+function prep(q){return {q:q.q,why:q.why,o:shuffle(q.a.map((t,k)=>({t,ok:k===0})))}}
+function startMC(cfg){run={...cfg,qs:cfg.qs.map(prep),i:0,miss:0,score:0};showQ()}
+function showQ(){
+  const q=run.qs[run.i],n=run.qs.length;
+  app.innerHTML=`<button class="back" data-go="${run.back}">← ${run.backLabel}</button>
+  <section class="panel"><div class="levelhead"><span class="pill">${esc(run.title)}</span><b>Soal ${run.i+1}/${n}</b></div>
+  <div class="progress"><span style="width:${run.i/n*100}%"></span></div>
+  <h2 style="margin-top:18px">${esc(q.q)} <button class="icon-btn" data-act="say" data-arg="${esc(q.q)}" aria-label="Bacakan soal">🔈</button></h2>
+  <div class="choices">${q.o.map((o,k)=>`<button class="choice" data-act="pick" data-arg="${k}">${esc(o.t)}</button>`).join("")}</div>
+  <div id="feedback" aria-live="polite"></div></section>`;
+}
+function pick(k){
+  const q=run.qs[run.i],btns=[...document.querySelectorAll(".choice")];
+  if(btns[0].disabled)return;
+  btns.forEach(b=>b.disabled=true);
+  const ok=q.o[k].ok;
+  btns[q.o.findIndex(o=>o.ok)].classList.add("correct");
+  if(ok){run.score++;sfx.ok()}else{run.miss++;btns[k].classList.add("wrong");sfx.no()}
+  const last=run.i===run.qs.length-1;
+  document.getElementById("feedback").innerHTML=
+   `<div class="feedback ${ok?"good":"bad"}">${ok?"Hebat! Jawabanmu benar ⭐":"Belum tepat, tidak apa-apa. Yuk belajar lagi! 💪"}<br>${esc(q.why)}</div>
+    <button class="btn green" data-act="next">${last?"Lihat hasil":"Soal berikutnya"}</button>`;
+}
+function next(){run.i++;run.i>=run.qs.length?run.onDone():showQ()}
+
+/* ---- Level ---- */
+let cur=-1;
+function startLevel(i){
+  if(!(i>=0&&i<LEVELS.length))return home();
+  cur=i;const L=LEVELS[i];
+  app.innerHTML=`<button class="back" data-go="levels">← Peta level</button>
+  <section class="panel"><span class="pill">LEVEL ${i+1} • ${esc(L.name)}</span>
+  <h2 style="margin-top:14px">${esc(L.t)}</h2>
+  <div class="tip"><b>💡 Ingat dulu!</b><br>${esc(L.tip)}</div>
+  <button class="btn" data-act="begin">▶️ Mulai tantangan</button>
+  <button class="btn light" data-act="say" data-arg="${esc(L.tip)}">🔈 Bacakan</button></section>`;
+}
+function beginLevel(){
+  const L=LEVELS[cur];
+  if(L.type==="match")return startMatch();
+  startMC({title:`LEVEL ${cur+1} • ${L.name}`,qs:L.q,back:"levels",backLabel:"Peta level",onDone:()=>finishLevel(run.miss,run.qs.length)});
+}
+function stars4(miss,limit2){return miss===0?3:miss<=limit2?2:1}
+function finishLevel(miss,limit2){
+  const stars=stars4(miss,limit2>=5?2:1),prev=state.best[cur]||0,gain=Math.max(0,stars-prev);
+  if(stars>prev)state.best[cur]=stars;
+  persist();updateStats();sfx.win();
+  const i=cur;
+  app.innerHTML=`<section class="panel center"><div class="big">🏆</div><h2>Level Berhasil!</h2>
+  <div style="font-size:40px">${starStr(stars)}</div>
+  <p class="sub">${gain?`Kamu mendapat tambahan ${gain} bintang dan ${gain*10} poin!`:"Kamu sudah pernah meraih bintang sebanyak ini. Coba terus!"}</p>
+  <p class="sub">${stars===3?"Sempurna! Kamu hebat sekali!":"Ulangi level ini untuk meraih 3 bintang."}</p>
+  ${i<LEVELS.length-1?`<button class="btn green" data-go="level/${i+1}">Level berikutnya ➡️</button>`:""}
+  ${stars<3?`<button class="btn" data-go="level/${i}">🔁 Coba lagi</button>`:""}
+  <button class="btn light" data-go="levels">🗺️ Peta level</button></section>`;
+}
+
+/* ---- Level 2: mencocokkan ---- */
+let mt=null;
+function startMatch(){
+  mt={sel:null,done:new Set(),miss:0,left:shuffle(SILA.map((s,k)=>k)),right:shuffle(SILA.map((s,k)=>k))};
+  drawMatch();
+}
+function drawMatch(msg=""){
+  app.innerHTML=`<button class="back" data-go="levels">← Peta level</button>
+  <section class="panel"><span class="pill">LEVEL 2 • COCOKKAN</span>
+  <h2 style="margin-top:14px">Pasangkan simbol dengan bunyi silanya</h2>
+  <div class="progress"><span style="width:${mt.done.size/5*100}%"></span></div>
+  <div class="match"><div class="col">${mt.left.map(k=>`<button class="choice sym ${mt.done.has(k)?"matched":""} ${mt.sel===k?"sel":""}" data-act="mL" data-arg="${k}" ${mt.done.has(k)?"disabled":""} aria-label="${esc(SILA[k].sym)}">${SILA[k].icon}</button>`).join("")}</div>
+  <div class="col">${mt.right.map(k=>`<button class="choice txt ${mt.done.has(k)?"matched":""}" data-act="mR" data-arg="${k}" ${mt.done.has(k)?"disabled":""}>${esc(SILA[k].short||SILA[k].name)}</button>`).join("")}</div></div>
+  <div id="feedback" aria-live="polite">${msg}</div></section>`;
+}
+function matchL(k){mt.sel=+k;drawMatch(`<div class="feedback good">Sekarang ketuk bunyi sila yang cocok.</div>`)}
+function matchR(k){
+  k=+k;
+  if(mt.sel===null)return drawMatch(`<div class="feedback bad">Ketuk dulu salah satu simbol di kiri ya.</div>`);
+  if(mt.sel===k){mt.done.add(k);mt.sel=null;sfx.ok();
+    if(mt.done.size===5)return finishLevel(mt.miss,5);
+    return drawMatch(`<div class="feedback good">Benar! ${esc(SILA[k].meaning)}</div>`);}
+  mt.miss++;mt.sel=null;sfx.no();
+  drawMatch(`<div class="feedback bad">Belum cocok. Coba lagi! 💪</div>`);
+}
+
+/* ---- Kuis akhir ---- */
+function startQuiz(){
+  startMC({title:"KUIS AKHIR",qs:shuffle(QUIZ_POOL).slice(0,10),back:"",backLabel:"Beranda",onDone:()=>{
+    const s=run.score,rec=s>state.quizBest;
+    if(rec){state.quizBest=s;persist();updateStats()}
+    sfx.win();
+    app.innerHTML=`<section class="panel center"><div class="big">🎉</div><h2>Kuis selesai!</h2>
+    <p>Kamu menjawab benar <b>${s} dari ${run.qs.length}</b> soal.</p>
+    <p class="sub">${rec?"Rekor baru! 🌟":`Skor terbaikmu: ${state.quizBest}/10`}</p>
+    <button class="btn" data-go="quiz">🔁 Main lagi</button><button class="btn light" data-go="">Beranda</button></section>`;
+  }});
+}
+
+/* ---- Rapor ---- */
+function result(){
+  app.innerHTML=`<button class="back" data-go="">← Beranda</button>
+  <section class="panel center"><div class="big">🏅</div><h2>Rapor Petualangan</h2>
+  <p>⭐ Bintang terkumpul: <b>${totalStars()}</b></p><p>🏆 Total poin: <b>${totalPoints()}</b></p>
+  <p>📚 Level selesai: <b>${doneCount()}/9</b></p><p>🧠 Skor kuis terbaik: <b>${state.quizBest}/10</b></p>
+  <div class="progress"><span style="width:${doneCount()/9*100}%"></span></div>
+  <p class="sub">Terus berlatih menjadi anak Indonesia yang rukun, jujur, dan suka menolong!</p>
+  <button class="btn danger" data-act="reset" id="resetBtn">Atur ulang progres</button></section>
+  <section class="panel"><h2>Bintang tiap level</h2>${LEVELS.map((l,i)=>`<div class="levelhead"><span>${l.emoji} Level ${i+1}: ${esc(l.t)}</span><span class="stars">${starStr(state.best[i]||0)}</span></div>`).join("")}</section>`;
+}
+
+/* ============ AKSI & ROUTER ============ */
+const A={
+  pick,next,begin:beginLevel,mL:matchL,mR:matchR,
+  say:(t)=>speak(t),
+  sound:()=>{state.sound=!state.sound;persist();updateStats();if(state.sound)sfx.ok();else try{speechSynthesis.cancel()}catch(e){}},
+  reset:(a,btn)=>{
+    if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="Yakin? Ketuk lagi untuk menghapus";return}
+    state={best:{},quizBest:0,sound:state.sound};persist();updateStats();result();
+  }
+};
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go],[data-act]");
+  if(!t||t.disabled)return;
+  if(t.dataset.go!==undefined&&!t.dataset.act){
+    const target="#/"+t.dataset.go;
+    if(location.hash===target||(t.dataset.go===""&&(location.hash===""||location.hash==="#/")))route();else location.hash=target;
+    return;
+  }
+  const f=A[t.dataset.act];if(f)f(t.dataset.arg,t);
+});
+const ROUTES={"":home,levels,lessons,quiz:startQuiz,result};
+function route(){
+  const [p,arg]=location.hash.replace(/^#\/?/,"").split("/");
+  try{speechSynthesis.cancel()}catch(e){}
+  window.scrollTo(0,0);
+  if(p==="level")startLevel(parseInt(arg,10));else(ROUTES[p]||home)();
+  updateStats();
+}
+addEventListener("hashchange",route);
+route();
+
+if("serviceWorker" in navigator&&!window.Capacitor&&/^https?:$/.test(location.protocol)){
+  addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
